@@ -1,8 +1,8 @@
 import axios from 'axios';
 
-// The base endpoint will be proxy via vite, mapped to the node server config
+// The base endpoint dynamically supports Vercel environment variables or defaults to Vite's local proxy
 const api = axios.create({
-    baseURL: '/api'
+    baseURL: import.meta.env.VITE_API_URL || '/api'
 });
 
 // Request Interceptor: Attach the JWT token securely to any outgoing API calls
